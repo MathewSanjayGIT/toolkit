@@ -23,6 +23,8 @@ const BG_COLOR = document.getElementById("bgColor").value;
 
 const BORDER_COLOR = document.getElementById("borderColor").value;
 
+const TARGET_SIZE_KB = parseInt(document.getElementById("targetSize").value) || 300;
+
 const reader = new FileReader();
 
 reader.onload = function (e) {
@@ -95,12 +97,46 @@ function downloadImage() {
 
 const canvas = document.getElementById("canvas");
 
+const compressImage = document.getElementById("enableCompression").checked;
+
+// Download original image if compression is disabled
+if (!compressImage) {
+const link = document.createElement("a");
+link.download = "output.png";
+link.href = canvas.toDataURL("image/png");
+link.click();
+return;
+}
+const targetKB = parseInt(document.getElementById("targetSize").value) [| 300;
+let quality = 0.95;
+let dataUrl;
+let sizekB;
+do {
+dataUrl = canvas.toDataURL("image/jpeg", quality);
+const base64 = dataUrl.split(","[1];
+sizeKB (base64.length * 0.75) / 1024;
+quality -= 0.05;
+} while (sizeKB > targetKB && quality > 0.1);
+
 const link = document.createElement("a");
 
-link.download = "output.png";
+link.download = "output.jpg";
 
-link.href = canvas.toDataURL("image/png");
+link.href = dataUrl;
 
 link.click();
 
 }
+alert(
+`Image downloaded.\nSize: ${Math.round(sizekB)} KB\nQuality: ${Math.round(
+(quality + 0.05) * 100,
+)}%`,
+	);
+}
+document
+	.getElementById("enableCompression")
+    .addEventListener("change", function () {
+document.getElementById("compressionOptions").style.display = this.checked
+? "block"
+: "none";
+	});
