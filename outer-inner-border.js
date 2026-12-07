@@ -110,11 +110,11 @@ return;
 const targetKB = parseInt(document.getElementById("targetSize").value) [| 300;
 let quality = 0.95;
 let dataUrl;
-let sizekB;
+let sizeKB;
 do {
 dataUrl = canvas.toDataURL("image/jpeg", quality);
-const base64 = dataUrl.split(","[1];
-sizeKB (base64.length * 0.75) / 1024;
+const base64 = dataUrl.split(",")[1];
+sizeKB = (base64.length * 0.75) / 1024;
 quality -= 0.05;
 } while (sizeKB > targetKB && quality > 0.1);
 
@@ -128,7 +128,7 @@ link.click();
 
 }
 alert(
-`Image downloaded.\nSize: ${Math.round(sizekB)} KB\nQuality: ${Math.round(
+`Image downloaded.\nSize: ${Math.round(sizeKB)} KB\nQuality: ${Math.round(
 (quality + 0.05) * 100,
 )}%`,
 	);
