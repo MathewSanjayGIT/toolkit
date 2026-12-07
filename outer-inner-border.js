@@ -107,7 +107,7 @@ link.href = canvas.toDataURL("image/png");
 link.click();
 return;
 }
-const targetKB = parseInt(document.getElementById("targetSize").value) [| 300;
+const targetKB = parseInt(document.getElementById("targetSize").value) || 300;
 let quality = 0.95;
 let dataUrl;
 let sizeKB;
