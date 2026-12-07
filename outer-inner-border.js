@@ -127,9 +127,7 @@ link.href = dataUrl;
 link.click();
 
 alert(
-`Image downloaded.\nSize: ${Math.round(sizeKB)} KB\nQuality: ${Math.round(
-(quality + 0.05) * 100,
-)}%`,
+`Image downloaded.\nSize: ${Math.round(sizeKB)} KB`,
 	);
 }
 document
